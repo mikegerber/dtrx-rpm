@@ -5,7 +5,7 @@ Build Fedora and Rocky Linux RPMs for dtrx.
 
 | Distribution       | Status
 | ------------------ | ----------------
-| Fedora Linux 43-45 | ✅
+| Fedora Linux 44-46 | ✅
 | Rocky Linux 8-9    | ❌ not supported
 | Rocky Linux 10     | ✅
 
