@@ -6,11 +6,11 @@ Build Fedora and Rocky Linux RPMs for dtrx.
 | Distribution       | Status
 | ------------------ | ----------------
 | Fedora Linux 44-46 | ✅
-| Rocky Linux 8-9    | ❌ not supported
-| Rocky Linux 10     | ✅
+| Rocky Linux 8      | ❌ not supported
+| Rocky Linux 9-10   | ✅
 
 
 ## Notes
 
 - On Rocky Linux, we need EPEL enabled.
-- Rocky 8-9: Doesn't build, due to pyproject RPM macro fubar. Didn't investigate.
+- Rocky 8: Doesn't build, yq is not available
