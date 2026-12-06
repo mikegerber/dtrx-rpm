@@ -1,6 +1,11 @@
+# Python 3.12 is the default on Rocky 10, use the same version on 8+9
+%if 0%{?rhel} == 8 || 0%{?rhel} == 9
+%global python3_pkgversion 3.12
+%endif
+
 Name:    dtrx
 Version: 8.7.1
-Release: 1+mike0%{?dist}
+Release: 2+mike0%{?dist}
 Summary: Intelligent archive extractor
 
 # GitHub tag has no "v" prefix here
@@ -13,13 +18,14 @@ Source0:  https://github.com/dtrx-py/dtrx/archive/%{github_tag}.tar.gz#/%{name}-
 
 
 BuildArch: noarch
-BuildRequires: python3-devel
-BuildRequires: python3-setuptools
-BuildRequires: python3-wheel
 # pyproject-rpm-macros needs EPEL on Rocky 8
 BuildRequires: pyproject-rpm-macros
+BuildRequires: python%{python3_pkgversion}-devel
+BuildRequires: python%{python3_pkgversion}-setuptools
+BuildRequires: python%{python3_pkgversion}-wheel
+BuildRequires: python%{python3_pkgversion}-packaging
 
-BuildRequires: python3-pyyaml
+BuildRequires: python%{python3_pkgversion}-pyyaml
 BuildRequires: yq
 BuildRequires: lzma
 BuildRequires: ncompress
@@ -115,6 +121,11 @@ yq -i 'del(.[] | select(.name == "--version"))' tests/tests.yml
 
 
 %changelog
+* Sun Dec 06 2026 Mike Gerber <mike@mike-gerber.de> - 8.7.1-2+mike0
+- Build on Rocky 8+9
+- Fixed by requiring Python 3.12 on both
+- BuildRequire python3-packaging
+
 * Mon Sep 28 2026 Mike Gerber <mike@mike-gerber.de> - 8.7.1-1+mike0
 - Update to 8.7.1
 - Use Python 3
